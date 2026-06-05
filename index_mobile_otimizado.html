@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oi minha flor de lírio prateada</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family: Arial, sans-serif;
+}
+#conteudo{
+    background: green;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+h2{
+    color:white;
+    margin-bottom:30px;
+}
+.botoes{
+    position:relative;
+    width:250px;
+    height:150px;
+}
+.btn{
+    background: #0b7a0b;
+    color: pink;
+    border:none;
+    padding:12px;
+    width:90px;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+#sim{
+    position:absolute;
+    left:20px;
+    top:50px;
+}
+#nao{
+    position:absolute;
+    right:20px;
+    top:50px;
+}
+</style>
+</head>
+<body>
+
+<div id="conteudo">
+    <h2>Aceita ver todos os filmes do mundo comigo?</h2>
+
+    <div class="botoes">
+        <button id="sim" class="btn" onclick="sim()">SIM</button>
+        <button id="nao" class="btn" onmouseover="desvia(this)" ontouchstart="desvia(this)">NÃO</button>
+    </div>
+</div>
+
+<script>
+function sim(){
+    alert("Você aceitou! :)");
+    location.href="https://www.youtube.com/watch?v=wr6HghPrOwk";
+}
+
+function desvia(btn){
+    btn.style.left = geraPosicao(5,80);
+    btn.style.top = geraPosicao(5,80);
+}
+
+function geraPosicao(min,max){
+    return (Math.random()*(max-min)+min)+"%";
+}
+</script>
+
+</body>
+</html>
